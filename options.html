@@ -139,6 +139,16 @@
             </label>
           </div>
         </div>
+        
+        <div class="card mt-20">
+          <h3>Daily Focus Limit</h3>
+          <p class="card-desc">Set the maximum daily allowance (in minutes) for distracting sites combined. When exceeded, the site is strictly blocked without bypass.</p>
+          <div class="input-group">
+            <input type="number" id="input-daily-limit" min="0" placeholder="e.g. 15 (0 for unlimited bypasses)..." style="background: rgba(0,0,0,0.25); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; color: #fff; font-family: inherit; font-size: 15px; outline: none; width: 100%; max-width: 250px;">
+            <button class="btn btn-add" id="btn-save-limit">Save Limit</button>
+          </div>
+          <p class="input-hint">Set to 0 to disable active time limits. If set to 15, you can only browse restricted domains for a combined total of 15 minutes per day.</p>
+        </div>
 
         <div class="card mt-20">
           <h3>Data & System</h3>

@@ -126,16 +126,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4. Preferences & Challenge Options
   const challengeRadios = document.querySelectorAll('input[name="challenge-type"]');
+  const inputDailyLimit = document.getElementById("input-daily-limit");
+  const btnSaveLimit = document.getElementById("btn-save-limit");
 
   async function loadPreferences() {
-    const data = await chrome.storage.local.get("challengeType");
+    const data = await chrome.storage.local.get(["challengeType", "dailyLimit"]);
+    
+    // Load challenge type
     const challengeType = data.challengeType || "typing";
-
     challengeRadios.forEach(radio => {
       if (radio.value === challengeType) {
         radio.checked = true;
       }
     });
+
+    // Load daily limit
+    if (inputDailyLimit) {
+      inputDailyLimit.value = data.dailyLimit || 0;
+    }
   }
 
   challengeRadios.forEach(radio => {
@@ -146,6 +154,19 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  if (btnSaveLimit && inputDailyLimit) {
+    btnSaveLimit.addEventListener("click", async () => {
+      const limitVal = parseInt(inputDailyLimit.value, 10);
+      if (isNaN(limitVal) || limitVal < 0) {
+        alert("Please enter a valid non-negative number.");
+        return;
+      }
+      await chrome.storage.local.set({ dailyLimit: limitVal });
+      alert(`Daily focus limit successfully set to ${limitVal} minutes!`);
+      loadStatistics();
+    });
+  }
 
   loadPreferences();
 
