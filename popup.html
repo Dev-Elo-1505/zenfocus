@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenFocus Popup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🧘</span>
+        <span class="logo-text">ZenFocus</span>
+      </div>
+      <button class="icon-btn" id="btn-settings" title="Settings">⚙️</button>
+    </header>
+
+    <div class="status-card">
+      <div class="status-info">
+        <span class="status-label">ZEN BLOCKER</span>
+        <span class="status-value" id="status-text">Active</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggle-focus" checked>
+        <span class="slider round"></span>
+      </label>
+    </div>
+
+    <!-- Quick Pomodoro session timer -->
+    <div class="timer-section" id="timer-section">
+      <div class="timer-display" id="timer-display">25:00</div>
+      <p class="timer-label" id="timer-label">Focus Session</p>
+      <div class="timer-controls">
+        <button class="btn btn-timer" id="btn-timer-toggle">Start Session</button>
+        <button class="btn btn-timer-reset" id="btn-timer-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-number" id="stat-saved-hours">0.0</span>
+        <span class="stat-desc">Hours Saved</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number" id="stat-blocked-count">0</span>
+        <span class="stat-desc">Blocked Sites</span>
+      </div>
+    </div>
+
+    <button class="btn btn-full" id="btn-dashboard">Open Dashboard</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

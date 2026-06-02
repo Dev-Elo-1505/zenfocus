@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take a Breath | ZenFocus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="block.css">
+</head>
+<body>
+  <div class="glass-bg"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <main class="container">
+    <div class="card">
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">🧘</span>
+          <span class="logo-text">ZenFocus</span>
+        </div>
+        <div class="badge" id="blocked-indicator">Redirected from youtube.com</div>
+      </header>
+
+      <section class="breathing-section">
+        <h1 class="title">Wait, let's take a deep breath...</h1>
+        <p class="subtitle">Before you dive in, pause for a moment to break the impulse cycle.</p>
+        
+        <div class="breathing-circle-container">
+          <div class="breathing-circle" id="breathing-circle">
+            <span id="breathing-text">Breathe in</span>
+          </div>
+          <div class="pulse-ring"></div>
+        </div>
+      </section>
+
+      <section class="quote-section">
+        <p class="quote" id="focus-quote">"Do you really need this right now, or are you just looking for a quick dopamine hit?"</p>
+      </section>
+
+      <section class="action-section">
+        <button class="btn btn-secondary" id="btn-back">Go Back to Safety</button>
+        <button class="btn btn-primary" id="btn-unlock-trigger">Request Temporary Access (10m)</button>
+      </section>
+
+      <!-- The Mindful Friction Challenge Container -->
+      <section class="challenge-section hidden" id="challenge-section">
+        <div class="challenge-header">
+          <h3>Friction Challenge</h3>
+          <p>Type this phrase exactly to engage your logical brain:</p>
+        </div>
+        <div class="phrase-to-type" id="phrase-target">I am mindful of my time and focus.</div>
+        <div class="input-container">
+          <input type="text" id="challenge-input" placeholder="Type the phrase here..." autocomplete="off" spellcheck="false">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <p class="challenge-error hidden" id="challenge-error">Phrases do not match. Keep breathing and try again.</p>
+      </section>
+
+      <footer class="footer">
+        <a href="#" id="link-options">Customize ZenFocus Settings</a>
+      </footer>
+    </div>
+  </main>
+
+  <script src="block.js"></script>
+</body>
+</html>
